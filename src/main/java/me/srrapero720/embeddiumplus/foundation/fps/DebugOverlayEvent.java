@@ -54,6 +54,7 @@ public class DebugOverlayEvent {
     }
 
     private static void renderFPSChar(Minecraft mc, PoseStack pose, Font font, double scale, int scaledWidth) {
+        if (!EmbyConfig.isLoaded()) EmbyConfig.load();
         if (mc.options.renderDebug || mc.options.renderFpsChart) return; // No render when F3 is open
 
         final var mode = EmbyConfig.fpsDisplayMode.get();
